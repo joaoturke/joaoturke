@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porsche - Experiências</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- Seu CSS customizado -->
+  <link rel="stylesheet" href="boot/style.css" />
+</head>
+<body class="experiencias-page">
+  <section>
+    <video autoplay muted loop playsinline id="background-video">
+      <source src="video/porsche.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-fluid px-3 px-lg-4">
+        <!-- Ícone de usuário -->
+        <a href="login.html" class="user-icon" title="Entrar">
+          <i class="fas fa-user"></i>
+        </a>
+
+        <!-- Botão hamburguer -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navExp" aria-controls="navExp" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu navegação -->
+        <div class="collapse navbar-collapse" id="navExp">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link px-3" href="index.html">INÍCIO</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="modelos.html">MODELOS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active px-3" href="experiencias.html">EXPERIÊNCIAS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="sobre.html">SOBRE NÓS</a>
+            </li>
+          </ul>
+
+          <!-- Barra de busca -->
+          <form class="d-flex porsche-search-bar mt-3 mt-lg-0" role="search">
+            <input type="search" placeholder="Digite sua busca..." aria-label="Buscar">
+            <button type="submit">
+              <span class="icon">🔍</span>
+              <span class="label d-none d-sm-inline">START</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="experiences">
+      <div class="container">
+        <h2 class="text-center mb-4">Experiências Porsche</h2>
+        
+        <div class="row g-4">
+          <!-- Day Drive -->
+          <article class="col-12 col-md-6 col-lg-4">
+            <div class="experience-card">
+              <figure class="m-0">
+                <img class="img-fluid" src="https://i0.wp.com/www.automanianet.com.br/wp-content/uploads/07-mar-17-Novo-Porsche-911-GT3-1.jpg?fit=1000%2C675&ssl=1" alt="Porsche na estrada">
+              </figure>
+              <section class="card-content">
+                <h3>Day Drive Emocionante</h3>
+                <p>Desfrute de um Porsche por um dia em rotas cênicas, com paradas em cafés e paisagens incríveis.</p>
+                <ul>
+                  <li>4h de duração</li>
+                  <li>Roteiro personalizado</li>
+                  <li>Café + fotos profissionais</li>
+                </ul>
+                <a href="day-drive.html" class="btn">Saiba Mais</a>
+              </section>
+            </div>
+          </article>
+
+          <!-- Track Day VIP -->
+          <article class="col-12 col-md-6 col-lg-4">
+            <div class="experience-card">
+              <figure class="m-0">
+                <img class="img-fluid" src="https://www.rbsdirect.com.br/filestore/6/9/7/3/5/7/3_19e73ebaaa480b9/3753796_ef0c168db028fc4.jpg?w=700" alt="Porsche na pista">
+              </figure>
+              <section class="card-content">
+                <h3>Track Day VIP</h3>
+                <p>Voltas rápidas no autódromo com instrutor, lounge VIP e catering gourmet. Sinta a adrenalina!</p>
+                <ul>
+                  <li>3h no autódromo</li>
+                  <li>Instrutor certificado</li>
+                  <li>Lounge VIP + fotos exclusivas</li>
+                </ul>
+                <a href="track-day.html" class="btn">Garanta sua Vaga</a>
+              </section>
+            </div>
+          </article>
+
+          <!-- Expedição Paisagística -->
+          <article class="col-12 col-md-6 col-lg-4">
+            <div class="experience-card">
+              <figure class="m-0">
+                <img class="img-fluid" src="https://quatrorodas.abril.com.br/wp-content/uploads/2022/06/Porsche-Cayenne-S-off-road-11.jpg?crop=1&resize=1212,909" alt="Porsche em estrada">
+              </figure>
+              <section class="card-content">
+                <h3>Expedição Paisagística</h3>
+                <p>Viagem de 2 dias por rota serra e vinícolas, com hospedagem boutique e trilha sonora exclusiva.</p>
+                <ul>
+                  <li>2 dias / 1 noite</li>
+                  <li>Hospedagem boutique</li>
+                  <li>Playlist personalizada</li>
+                </ul>
+                <a href="expedicao.html" class="btn">Reserve Agora</a>
+              </section>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

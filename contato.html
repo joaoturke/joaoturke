@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contato - Porsche</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  <!-- Seu CSS customizado -->
+  <link rel="stylesheet" href="boot/style.css"/>
+</head>
+<body class="page-contato">
+  <video autoplay muted loop playsinline id="background-video">
+    <source src="video/porchecontato.mp4" type="video/mp4"/>
+  </video>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand d-lg-none" href="index.html">Porsche</a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContato" aria-controls="navContato" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navContato">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link px-3" href="index.html">INÍCIO</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="modelos.html">MODELOS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="experiencias.html">EXPERIÊNCIAS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="sobre.html">SOBRE NÓS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active px-3" href="contato.html">CONTATO</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contact-section">
+      <div class="container">
+        <h1>Entre em Contato</h1>
+        <p>Ficou interessado? Preencha o formulário abaixo e nossa equipe retornará em até 24h.</p>
+        
+        <form action="#" method="post" class="contact-form">
+          <div class="mb-3">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome" required/>
+          </div>
+
+          <div class="mb-3">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="seu@exemplo.com" required/>
+          </div>
+
+          <div class="mb-3">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required/>
+          </div>
+
+          <div class="mb-3">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" name="cidade" placeholder="Sua cidade" required/>
+          </div>
+
+          <div class="mb-3">
+            <label for="data">Data de Interesse</label>
+            <input type="date" id="data" name="data_interesse" required/>
+          </div>
+
+          <div class="mb-3">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto" required>
+              <option value="" disabled selected>Selecione um assunto...</option>
+              <option>Day Drive</option>
+              <option>Track Day VIP</option>
+              <option>Expedição Paisagística</option>
+              <option>Outros</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn w-100">Enviar Mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

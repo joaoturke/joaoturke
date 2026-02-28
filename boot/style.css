@@ -1,0 +1,1166 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    height: 100%;
+    font-family: "Roboto Slab", serif;
+  }
+  
+  /* ============================================
+     NAVBAR COM EFEITO BLUR (GLOBAL)
+     ============================================ */
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 30px;
+    background: rgba(0, 0, 0, 0.7) !important;  /* Fundo semi-transparente (sobrescrito em desktop) */
+    backdrop-filter: blur(10px) !important;      /* Efeito de blur */
+    -webkit-backdrop-filter: blur(10px) !important; /* Safari */
+    transition: top 0.35s ease;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); /* Sombra sutil */
+  }
+  
+  .navbar .nav-link,
+  .navbar-brand,
+  .navbar-toggler {
+    color: #fff !important;
+  }
+  
+  .navbar-toggler-icon {
+    filter: brightness(200%);
+  }
+  
+  /* Desktop: sem fundo e sem blur */
+  @media (min-width: 993px) {
+    .navbar {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none;
+    }
+  
+    .navbar-collapse {
+      background: transparent !important;
+      backdrop-filter: none !important;
+    }
+  }
+  
+  /* Mobile: Menu hambúrguer com efeito vidro apenas quando aberto
+     e abre PARA BAIXO (drop-down) */
+  @media (max-width: 992px) {
+    /* Mantém a navbar no fluxo (não fixa) mas permite posicionamento absoluto do menu */
+    .navbar {
+      position: relative !important; /* para que .navbar-collapse absolute posicione relativo a ela */
+      top: auto;
+      box-shadow: none;
+      padding: 12px 18px;
+    }
+  
+    /* Painel do collapse posicionado abaixo da navbar */
+    .navbar-collapse {
+      position: absolute;
+      top: 100%; /* imediatamente abaixo da navbar */
+      left: 0;
+      right: 0;
+      margin: 8px 12px 0 12px; /* espaço lateral e pequeno gap */
+      border-radius: 12px;
+      padding: 0;
+      overflow: hidden;
+      transform-origin: top center;
+      z-index: 10000; /* acima do backdrop */
+      transition: transform 220ms cubic-bezier(.4,0,.2,1), opacity 180ms ease;
+      transform: scaleY(0);
+      opacity: 0;
+      background: transparent;
+      backdrop-filter: none;
+    }
+  
+    /* Estado "em transição" do bootstrap */
+    .navbar-collapse.collapsing {
+      transform-origin: top center;
+    }
+  
+    /* Quando aberto: mostra e aplica fundo/blur */
+    .navbar-collapse.show,
+    .navbar-collapse.collapsing.show {
+      transform: scaleY(1);
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 15px;
+    }
+  
+    /* Ajustes internos do menu (lista vertical, etc.) */
+    .navbar-collapse .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+  
+  /* ============================================
+     HEADER & NAV (PÁGINAS ESPECÍFICAS)
+     ============================================ */
+  header {
+    position: relative;
+    z-index: 2;
+    height: 100px;
+    display: flex;
+    align-items: center;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 15px 30px;
+    background-color: transparent;
+  }
+  
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .nav-left i {
+    font-size: 20px;
+    color: white;
+  }
+  
+  .nav-left ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+  
+  .nav-left ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+  }
+  
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .nav-right span {
+    font-size: 14px;
+    color: white;
+  }
+  
+  .nav-right i {
+    color: white;
+  }
+  
+  /* User Icon */
+  .user-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    height: 100%;
+    transition: color 0.3s ease;
+    position: relative;
+    top: -1px;
+  }
+  
+  .user-icon:hover {
+    color: #e3000f;
+  }
+  
+  /* ============================================
+     VÍDEO DE FUNDO
+     ============================================ */
+  #background-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+  }
+  
+  /* ============================================
+     TÍTULO CENTRALIZADO (PÁGINA INICIAL)
+     ============================================ */
+  .centered-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10vw;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(255, 255, 255);
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  /* ============================================
+     BOTÕES GLOBAIS
+     ============================================ */
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #2a7b9b;
+    color: #fff !important;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  
+  .btn:hover {
+    background: #235f78;
+  }
+  
+  /* ============================================
+     BARRA DE PESQUISA PORSCHE
+     ============================================ */
+  .porsche-search-bar {
+    display: flex;
+    align-items: center;
+    background: #121212;
+    border-radius: 50px;
+    padding: 5px;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+    overflow: hidden;
+    max-width: 300px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: -15px;
+  }
+  
+  .porsche-search-bar input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #ccc;
+  }
+  
+  .porsche-search-bar input::placeholder {
+    color: #666;
+  }
+  
+  .porsche-search-bar button {
+    background: #e00000;
+    border: none;
+    padding: 8px 10px 8px 7px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+    color: white;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: inset 0 0 4px #fff, 0 0 8px #f00;
+  }
+  
+  .porsche-search-bar button:hover {
+    background: #ff0000;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px #ff0000, inset 0 0 6px white;
+  }
+  
+  .porsche-search-bar .icon {
+    font-size: 14px;
+    filter: drop-shadow(0 0 1.5px white);
+  }
+  
+  .porsche-search-bar .label {
+    font-weight: bold;
+  }
+  
+  /* ============================================
+     PÁGINA "SOBRE NÓS"
+     ============================================ */
+  .porsche-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f2f2f2;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .porsche-page header {
+    background-color: #111;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  
+  .logo-porsche {
+    height: 60px;
+    margin-right: 30px;
+  }
+  
+  .porsche-page .nav-left {
+    display: flex;
+    align-items: center;
+  }
+  
+  .porsche-page nav a {
+    color: white;
+    margin-right: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  
+  .porsche-page nav a:hover {
+    color: #e00;
+  }
+  
+  .porsche-page .hero {
+    background: linear-gradient(to right, #000, #333);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+  }
+  
+  .porsche-page .hero h2 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    margin-top: 20px;
+  }
+  
+  .porsche-page .hero p {
+    font-size: 20px;
+    color: #ccc;
+  }
+  
+  .porsche-page .content {
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    padding: 40px 20px;
+    flex-grow: 1;
+  }
+  
+  .porsche-page .content h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #e00;
+  }
+  
+  .porsche-page .content p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+  
+  .porsche-page .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  
+  .porsche-page .gallery img {
+    width: 100%;
+    border-radius: 10px;
+    transition: transform 0.3s;
+  }
+  
+  .porsche-page .gallery img:hover {
+    transform: scale(1.03);
+  }
+  
+  /* Tabela Porsche */
+  .tabela-porsche {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+    margin-bottom: 60px;
+    font-size: 16px;
+    overflow-x: auto;
+    display: block;
+  }
+  
+  .tabela-porsche th,
+  .tabela-porsche td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+  }
+  
+  .tabela-porsche th {
+    background-color: #e00;
+    color: white;
+    font-weight: bold;
+  }
+  
+  .tabela-porsche tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+  
+  .tabela-porsche tr:hover {
+    background-color: #ffe6e6;
+  }
+  
+  .porsche-page footer {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+  }
+  
+  /* ============================================
+     PÁGINA DE EXPERIÊNCIAS (LISTA)
+     ============================================ */
+  body.experiencias-page,
+  body.page-experiencias {
+    overflow: auto;
+    font-family: "Roboto Slab", serif;
+  }
+  
+  .experiences {
+    max-width: 1200px;
+    margin: 120px auto;
+    padding: 0 20px 60px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .experiences h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+  
+  .experiences-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+  }
+  
+  .experience-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    color: #333;
+  }
+  
+  .experience-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  .experience-card img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+  }
+  
+  .card-content {
+    padding: 20px;
+    color: #333;
+  }
+  
+  .card-content h3 {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+  }
+  
+  .card-content p {
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+  }
+  
+  .card-content ul {
+    list-style: none;
+    margin-bottom: 15px;
+  }
+  
+  .card-content ul li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 24px;
+    font-size: 0.9rem;
+  }
+  
+  .card-content ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #2a7b9b;
+    font-weight: bold;
+  }
+  
+  /* ============================================
+     PÁGINAS DE DETALHE (EXPERIÊNCIAS)
+     ============================================ */
+  body.page-detail {
+    overflow: auto;
+    padding-top: 140px;
+    text-align: center;
+    color: white;
+  }
+  
+  body.page-detail .experience-detail {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  body.page-detail .experience-detail img {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+  
+  body.page-detail .text-block {
+    text-align: left;
+    margin: 0 auto 20px;
+    max-width: 400px;
+  }
+  
+  body.page-detail .text-block p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+  }
+  
+  body.page-detail .text-block ul {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  
+  body.page-detail .text-block li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 20px;
+  }
+  
+  body.page-detail .text-block li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #ffcc00;
+  }
+  
+  body.page-detail .text-block .btn {
+    margin-top: 10px;
+  }
+  
+  /* ============================================
+     PÁGINA DE CONTATO
+     ============================================ */
+  body.page-contato {
+    overflow: auto;
+    padding-top: 140px;
+    text-align: center;
+    color: white;
+  }
+  
+  body.page-contato .contact-section {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+  }
+  
+  body.page-contato .contact-section h1 {
+    margin-bottom: 15px;
+  }
+  
+  body.page-contato .contact-section p {
+    margin-bottom: 25px;
+  }
+  
+  body.page-contato .contact-form label {
+    display: block;
+    text-align: left;
+    margin-bottom: 10px;
+  }
+  
+  body.page-contato .contact-form input,
+  body.page-contato .contact-form select,
+  body.page-contato .contact-form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    border: none;
+  }
+  
+  body.page-contato .contact-form .btn {
+    margin-top: 10px;
+    cursor: pointer;
+  }
+  
+  /* ============================================
+     PÁGINA DE LOGIN
+     ============================================ */
+  body.login-page {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #111;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  body.login-page .login-container {
+    background-color: #1c1c1c;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+  
+  body.login-page .logo {
+    font-size: 2.5rem;
+    color: #e3000f;
+    font-weight: bold;
+    margin-bottom: 25px;
+  }
+  
+  body.login-page .voltar {
+    display: block;
+    text-align: left;
+    margin-bottom: 10px;
+    color: #e3000f;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  
+  body.login-page .voltar:hover {
+    text-decoration: underline;
+  }
+  
+  body.login-page .login-form h2 {
+    margin-bottom: 25px;
+  }
+  
+  body.login-page .login-form label {
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: #ccc;
+  }
+  
+  body.login-page .login-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2a2a2a;
+    color: #fff;
+  }
+  
+  body.login-page .login-form input::placeholder {
+    color: #999;
+  }
+  
+  body.login-page .login-form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #e3000f;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  body.login-page .login-form button:hover {
+    background-color: #b6000c;
+  }
+  
+  body.login-page .link {
+    margin-top: 15px;
+    font-size: 0.9rem;
+  }
+  
+  body.login-page .link a {
+    color: #e3000f;
+    text-decoration: none;
+  }
+  
+  body.login-page .link a:hover {
+    text-decoration: underline;
+  }
+  
+  /* ============================================
+     PÁGINA DE MODELOS
+     ============================================ */
+  body.modelos-body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #111;
+    color: white;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+  
+  .modelos-header {
+    background-color: #000;
+    padding: 32px 16px;
+    text-align: center;
+    border-bottom: 2px solid #c00;
+    margin: 0;
+  }
+  
+  .modelos-titulo {
+    font-size: 44.8px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+  }
+  
+  .modelos-container {
+    padding: 140px 16px 32px 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .modelos-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  
+  .modelo {
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    padding-bottom: 16px;
+  }
+  
+  .modelo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(255, 0, 0, 0.3);
+  }
+  
+  .modelo img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
+    border-bottom: 1px solid #333;
+    border-radius: 12px;
+  }
+  
+  .modelo h2 {
+    font-size: 25.6px;
+    margin: 16px 0;
+    color: #f00;
+    transition: color 0.3s;
+  }
+  
+  .modelo a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    padding: 16px;
+  }
+  
+  .modelo a:hover h2 {
+    color: #fff;
+  }
+  
+  /* ============================================
+     ESTILOS UNIFICADOS PARA MODELOS ESPECÍFICOS
+     ============================================ */
+  /* Aplica-se a: 911, 718 Cayman, Taycan, GT3, Cayenne, Macan */
+  .modelo-911-body,
+  .modelo-718-cayman-body,
+  .modelo-taycan-turbo-body,
+  .modelo-gt3-body,
+  .modelo-cayenne-gts-body,
+  .modelo-macan-turbo-body {
+    background: #000;
+    padding-top: 80px;
+  }
+  
+  .modelo-911,
+  .modelo-718-cayman,
+  .modelo-taycan-turbo,
+  .modelo-gt3,
+  .modelo-cayenne-gts,
+  .modelo-macan-turbo {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+  }
+  
+  .modelo-911 img,
+  .modelo-718-cayman img,
+  .modelo-taycan-turbo img,
+  .modelo-gt3 img,
+  .modelo-cayenne-gts img,
+  .modelo-macan-turbo img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(227, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+  }
+  
+  .modelo-911 img:hover,
+  .modelo-718-cayman img:hover,
+  .modelo-taycan-turbo img:hover,
+  .modelo-gt3 img:hover,
+  .modelo-cayenne-gts img:hover,
+  .modelo-macan-turbo img:hover {
+    transform: scale(1.02);
+  }
+  
+  .modelo-911 .modelo-content,
+  .modelo-718-cayman .modelo-content,
+  .modelo-taycan-turbo .modelo-content,
+  .modelo-gt3 .modelo-content,
+  .modelo-cayenne-gts .modelo-content,
+  .modelo-macan-turbo .modelo-content {
+    padding: 0;
+    text-align: left;
+    width: 100%;
+    max-width: 700px;
+  }
+  
+  .modelo-911 h2,
+  .modelo-718-cayman h2,
+  .modelo-taycan-turbo h2,
+  .modelo-gt3 h2,
+  .modelo-cayenne-gts h2,
+  .modelo-macan-turbo h2 {
+    color: #e30000;
+    font-size: 28px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  
+  .modelo-911 p,
+  .modelo-718-cayman p,
+  .modelo-taycan-turbo p,
+  .modelo-gt3 p,
+  .modelo-cayenne-gts p,
+  .modelo-macan-turbo p {
+    color: #ddd;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+  }
+  
+  .modelo-911 .specs,
+  .modelo-718-cayman .specs,
+  .modelo-taycan-turbo .specs,
+  .modelo-gt3 .specs,
+  .modelo-cayenne-gts .specs,
+  .modelo-macan-turbo .specs {
+    list-style: none;
+    color: #ccc;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .modelo-911 .specs li,
+  .modelo-718-cayman .specs li,
+  .modelo-taycan-turbo .specs li,
+  .modelo-gt3 .specs li,
+  .modelo-cayenne-gts .specs li,
+  .modelo-macan-turbo .specs li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    padding-left: 26px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  .modelo-911 .specs li::before,
+  .modelo-718-cayman .specs li::before,
+  .modelo-taycan-turbo .specs li::before,
+  .modelo-gt3 .specs li::before,
+  .modelo-cayenne-gts .specs li::before,
+  .modelo-macan-turbo .specs li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #e30000;
+    font-weight: bold;
+    font-size: 16px;
+  }
+  
+  .modelo-911 .specs li strong,
+  .modelo-718-cayman .specs li strong,
+  .modelo-taycan-turbo .specs li strong,
+  .modelo-gt3 .specs li strong,
+  .modelo-cayenne-gts .specs li strong,
+  .modelo-macan-turbo .specs li strong {
+    color: #fff;
+    margin-right: 6px;
+  }
+  
+  /* Botão Voltar */
+  .modelo-911 .btn,
+  .modelo-718-cayman .btn,
+  .modelo-taycan-turbo .btn,
+  .modelo-gt3 .btn,
+  .modelo-cayenne-gts .btn,
+  .modelo-macan-turbo .btn {
+    margin-top: 25px;
+    background: #2a7b9b;
+    padding: 12px 28px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  
+  .modelo-911 .btn:hover,
+  .modelo-718-cayman .btn:hover,
+  .modelo-taycan-turbo .btn:hover,
+  .modelo-gt3 .btn:hover,
+  .modelo-cayenne-gts .btn:hover,
+  .modelo-macan-turbo .btn:hover {
+    background: #235f78;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(42, 123, 155, 0.4);
+  }
+  
+  /* Headers específicos */
+  .modelo-911-header,
+  .modelo-718-cayman-header,
+  .modelo-taycan-turbo-header,
+  .modelo-gt3-header,
+  .modelo-cayenne-gts-header {
+    border-color: #e30000;
+  }
+  
+  /* Responsivo para telas pequenas */
+  @media (max-width: 768px) {
+    .modelo-911-body,
+    .modelo-718-cayman-body,
+    .modelo-taycan-turbo-body,
+    .modelo-gt3-body,
+    .modelo-cayenne-gts-body,
+    .modelo-macan-turbo-body {
+      padding-top: 70px;
+    }
+  
+    .modelo-911,
+    .modelo-718-cayman,
+    .modelo-taycan-turbo,
+    .modelo-gt3,
+    .modelo-cayenne-gts,
+    .modelo-macan-turbo {
+      padding: 20px 15px;
+      margin: 10px auto;
+      gap: 20px;
+    }
+    
+    .modelo-911 h2,
+    .modelo-718-cayman h2,
+    .modelo-taycan-turbo h2,
+    .modelo-gt3 h2,
+    .modelo-cayenne-gts h2,
+    .modelo-macan-turbo h2 {
+      font-size: 24px;
+    }
+  
+    .modelo-911 p,
+    .modelo-718-cayman p,
+    .modelo-taycan-turbo p,
+    .modelo-gt3 p,
+    .modelo-cayenne-gts p,
+    .modelo-macan-turbo p {
+      font-size: 14px;
+    }
+  
+    .modelo-911 .specs li,
+    .modelo-718-cayman .specs li,
+    .modelo-taycan-turbo .specs li,
+    .modelo-gt3 .specs li,
+    .modelo-cayenne-gts .specs li,
+    .modelo-macan-turbo .specs li {
+      font-size: 13px;
+      padding-left: 24px;
+    }
+  
+    .modelo-911 .btn,
+    .modelo-718-cayman .btn,
+    .modelo-taycan-turbo .btn,
+    .modelo-gt3 .btn,
+    .modelo-cayenne-gts .btn,
+    .modelo-macan-turbo .btn {
+      padding: 10px 24px;
+      font-size: 14px;
+    }
+  }
+  
+  /* ============================================
+     NAVEGAÇÃO DO SITE (HEADER FIXO)
+     ============================================ */
+  .site-header {
+    background-color: #000;
+    padding: 16px 24px;
+    border-bottom: 2px solid #e30000;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  .site-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .site-nav a {
+    color: #e30000;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: color 0.3s;
+  }
+  
+  .site-nav a:hover {
+    color: white;
+  }
+  
+  .site-nav .ativo {
+    border-bottom: 2px solid #e30000;
+    padding-bottom: 2px;
+  }
+  
+  /* ============================================
+     RESPONSIVIDADE GERAL
+     ============================================ */
+  @media (max-width: 600px) {
+    .experiences h2 {
+      font-size: 2rem;
+    }
+  
+    .card-content h3 {
+      font-size: 1.25rem;
+    }
+  
+    .experience-card img {
+      height: 160px;
+    }
+  
+    .experience-card {
+      width: 90%;
+    }
+  
+    .experience-detail img,
+    .text-block {
+      max-width: 100%;
+    }
+  
+    .contact-section {
+      padding: 0 10px;
+    }
+  
+    nav {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .nav-left ul {
+      flex-direction: column;
+      margin-left: 0;
+    }
+  
+    .nav-left ul li {
+      margin-bottom: 8px;
+    }
+  }
+  
+  /* ===========================
+     ADIÇÕES: Backdrop e comportamento do body quando menu aberto
+     =========================== */
+  .menu-backdrop {
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0; */
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 9998; /* abaixo da navbar-collapse (10000) */
+    pointer-events: none; /* evita bloquear cliques quando não ativo */
+  }
+  
+  /* Quando ativo, torna visível e bloqueia cliques */
+  .menu-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  
+  /* Evitar scroll do body quando o menu estiver aberto */
+  body.menu-open {
+    overflow: hidden;
+  }
+  
+  /* Garantir que o painel .navbar-collapse fique sobre o backdrop em mobile */
+  @media (max-width: 992px) {
+    .navbar-collapse.show,
+    .navbar-collapse.collapsing {
+      z-index: 10000; /* acima do backdrop e acima da navbar padrão */
+    }
+  }
+  
+  /* Se você tiver outros elementos com z-index muito alto (modals, etc.)
+     ajuste os valores de z-index acima de acordo. */

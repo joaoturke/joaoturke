@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sobre - Porsche</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Seu CSS customizado -->
+  <link rel="stylesheet" href="boot/style.css" />
+</head>
+<body class="porsche-page">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid px-3 px-lg-4">
+        <!-- Logo -->
+        <a class="navbar-brand" href="index.html">
+          <img src="imagens/porsche-logo.png" alt="Logo da Porsche" class="logo-porsche" />
+        </a>
+
+        <!-- Botão hamburguer -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navSobre" aria-controls="navSobre" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="navSobre">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link px-3" href="index.html">Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="modelos.html">Modelos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="experiencias.html">Experiências</a>
+            </li>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero text-center">
+    <div class="container">
+      <h2>Desempenho sem limites</h2>
+      <p>Design esportivo, engenharia alemã e inovação elétrica.</p>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="container">
+      <h3>Sobre a Porsche</h3>
+      <p>
+        A Porsche é uma das marcas mais admiradas do mundo automotivo. Desde o clássico 911 até o futurista Taycan, a empresa combina tradição com tecnologia de ponta para oferecer veículos que entregam performance extrema e sofisticação incomparável.
+      </p>
+      <p>
+        Cada detalhe é projetado com paixão pela velocidade, pela precisão e pela emoção de dirigir. Porsche é mais do que um carro – é um estilo de vida.
+      </p>
+
+      <h3>Galeria de Modelos</h3>
+      <div class="row gallery g-3">
+        <div class="col-12 col-sm-6 col-lg-4">
+          <img class="img-fluid" src="imagens modelos/911 carrera.webp" alt="Porsche 911">
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4">
+          <img class="img-fluid" src="imagens modelos/taycan.webp" alt="Porsche Taycan">
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4">
+          <img class="img-fluid" src="imagens modelos/macan turbo.webp" alt="Porsche Macan">
+        </div>
+      </div>
+
+      <h3>Comparativo de Modelos</h3>
+      <div class="table-responsive">
+        <table class="tabela-porsche">
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Motor</th>
+              <th>Potência</th>
+              <th>0-100 km/h</th>
+              <th>Vel. Máx</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>911 Carrera</td>
+              <td>3.0L Biturbo</td>
+              <td>385 cv</td>
+              <td>4,2 s</td>
+              <td>293 km/h</td>
+            </tr>
+            <tr>
+              <td>Taycan 4S</td>
+              <td>Elétrico</td>
+              <td>530 cv</td>
+              <td>4,0 s</td>
+              <td>250 km/h</td>
+            </tr>
+            <tr>
+              <td>Cayenne Turbo</td>
+              <td>4.0L V8</td>
+              <td>550 cv</td>
+              <td>4,1 s</td>
+              <td>286 km/h</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center py-3">
+    &copy; 2025 Porsche. Todos os direitos reservados.
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
